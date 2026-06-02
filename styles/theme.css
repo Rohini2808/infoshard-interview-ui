@@ -1,0 +1,531 @@
+/* popupmob ko flex column bana do, khud scroll nahi karega */
+.login-btn-hover {
+  transition: background 0.2s ease-in-out;
+}
+
+.login-btn-hover:hover {
+  background: #f8f8f8; /* sirf hover par background color */
+}
+A
+.popupmob.popup-fixed {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* IMPORTANT: outer scroll band */
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+/* Upar ka header (purple line ke upar ka sab) */
+.popup-header-login {
+  position: relative;
+  padding: 16px 20px 8px;
+  background: #fff;
+  text-align: center;
+  flex-shrink: 0; /* scroll se compress na ho */
+}
+
+/* Title ka margin hata do */
+.popup-header-login h1 {
+  margin: 0;
+}
+
+/* Close button header ke andar hi right top */
+.popup-header-login .popup-closemob {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* Sirf ye body (purple line ke neeche) scroll karegi */
+.popup-body-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  max-height: calc(
+    90vh - 100px
+  ); /* need ho to 110 thoda up/down kar sakti ho */
+}
+
+/* Base popup card (desktop style by default) */
+.login-btn1:hover {
+  filter: brightness(1.2);
+}
+
+.login-btn2:hover {
+  filter: brightness(0.91);
+}
+.login-btn3:hover {
+  background: #3174d2;
+}
+
+.login-btn:hover {
+  color: #0047ac;
+}
+
+.soft-hover-card {
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.soft-hover-card:hover {
+  box-shadow: 0 8px 24px rgba(48, 48, 48, 0.12);
+  transform: translateY(-2px);
+}
+
+
+
+.desktop-offset {
+  margin-top: var(--header-offset, 72px);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* 🔥 must be high */
+  display: flex;
+  align-items: flex-start; /* <-- important */
+  justify-content: center;
+  /* 
+ background: rgba(77, 75, 103, 0.5); */
+
+  /*backdrop-filter: blur(2px);*/
+  /*-webkit-backdrop-filter: blur(2px);*/
+
+  z-index: 9999;
+
+  padding-top: 40px; /* <- your top space */
+  padding-bottom: 60px; /* <- bottom space */
+  overflow-y: auto; /* allow scroll */
+}
+.loginm {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start; /* <-- important */
+  justify-content: center;
+
+  z-index: 9999;
+
+  padding-top: 40px; /* <- your top space */
+  padding-bottom: 60px; /* <- bottom space */
+  overflow-y: auto; /* allow scroll */
+}
+
+.popup {
+  width: 100%;
+  max-width: 640px;
+  background-color: #1b2027;
+  z-index: 10000;
+  max-height: calc(100vh - 48px);
+
+  scrollbar-width: none; /* firefox hide */
+  -ms-overflow-style: none; /* IE hide */
+
+  border-radius: var(--ish-radius-16);
+
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+modal_close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+/* chrome / edge / safari hide */
+.popup::-webkit-scrollbar {
+  display: none;
+}
+
+.popup {
+  position: relative;
+}
+
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding-top: 1px;
+}
+.popup-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.overlay1 {
+  position: fixed;
+  inset: 0; /* full screen */
+  min-height: 100dvh; /* correct mobile viewport */
+  display: block; /* no flex needed */
+  background: #00000066;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* fullscreen overlay */
+.overlay1 {
+  position: fixed;
+  inset: 0;
+  background: #00000066;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* bottom sheet */
+.popupmob {
+  position: fixed;
+  left: 50%;
+  top: 20%; /* ⬅️ add a top gap */
+  bottom: env(safe-area-inset-bottom, 0); /* stay pinned to bottom */
+
+  width: min(640px, calc(103% - 10px)); /* 5px side gutters total 10px */
+  max-width: 640px;
+
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+
+  background: var(--ish-surface, #0b0f14);
+  border-radius: var(--ish-radius-24);
+
+  padding: 16px 12px;
+  padding-bottom: calc(
+    64px + env(safe-area-inset-bottom)
+  ); /* room to scroll last row */
+
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  transition:
+    transform 0.28s ease-out,
+    opacity 0.28s ease-out;
+  will-change: transform, opacity;
+}
+
+.popupmob.show {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translate(-50%, 100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.popupmob form {
+  position: static !important;
+  top: auto !important;
+}
+.popupmob::-webkit-scrollbar {
+  display: none;
+}
+
+.popup-closemob {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 8px;
+}
+.popup-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  /* border-bottom: 1px solid #ddd;  optional line */
+}
+.animateIn {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: popIn 0.35s ease forwards;
+}
+
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.login-btn1:hover {
+  filter: brightness(1.2);
+}
+
+.login-btn:hover {
+  color: #0047ac;
+}
+
+.ish-b-error {
+  border: 1px solid #e63946 !important;
+}
+
+
+
+.overlay {
+  position: fixed;
+  top: var(--header-offset, 72px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #00000066;
+  z-index: 9999;
+  padding-top: clamp(20px, calc(20px + (50 - 20) * ((100vw - 801px) / (1800 - 801))), 50px);
+  padding-bottom: 60px;
+  overflow-y: auto;
+}
+.loginm {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start; /* <-- important */
+  justify-content: center;
+
+  z-index: 9999;
+
+  padding-top: 40px; /* <- your top space */
+  padding-bottom: 60px; /* <- bottom space */
+  overflow-y: auto; /* allow scroll */
+}
+/* Base popup card (desktop style by default) */
+.popup {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 48px);
+
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  border-radius: var(--ish-radius-16);
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 1);
+
+  margin-left: clamp(
+    125px,
+    calc(125px + (580 - 125) * ((100vw - 801px) / (1800 - 801))),
+    580px
+  );
+
+  margin-right: clamp(
+    125px,
+    calc(125px + (580 - 125) * ((100vw - 801px) / (1800 - 801))),
+    580px
+  );
+}
+
+/* chrome / edge / safari hide */
+.popup::-webkit-scrollbar {
+  display: none;
+}
+
+.popup {
+  position: relative;
+}
+
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding-top: 1px;
+}
+.popup-close:hover {
+  background: rgba(246, 246, 246, 1);
+  backdrop-filter: blur(8px);
+}
+
+.overlay1 {
+  position: fixed;
+  inset: 0; /* full screen */
+  min-height: 100dvh; /* correct mobile viewport */
+  display: block; /* no flex needed */
+  background: #00000066;
+  /* top: 50px; */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* fullscreen overlay */
+.overlay1 {
+  position: fixed;
+  inset: 0;
+  background: #00000066;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  overflow: hidden;
+
+  /* top: 50px;   */
+}
+
+/* bottom sheet */
+.popupmob {
+  position: fixed;
+  left: 50%;
+  top: 20%; /* ⬅️ add a top gap */
+  bottom: env(safe-area-inset-bottom, 0); /* stay pinned to bottom */
+
+  width: min(640px, calc(103% - 10px)); /* 5px side gutters total 10px */
+  max-width: 640px;
+
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+
+  background: var(--ish-surface, #0b0f14);
+  border-radius: var(--ish-radius-24);
+
+  padding: 16px 12px;
+  padding-bottom: calc(
+    64px + env(safe-area-inset-bottom)
+  ); /* room to scroll last row */
+
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  transition:
+    transform 0.28s ease-out,
+    opacity 0.28s ease-out;
+  will-change: transform, opacity;
+}
+
+.popupmob.show {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translate(-50%, 100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.popupmob form {
+  position: static !important;
+  top: auto !important;
+}
+.popupmob::-webkit-scrollbar {
+  display: none;
+}
+
+.popup-closemob {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 8px;
+}
+.popup-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  /* border-bottom: 1px solid #ddd;  optional line */
+}
+.animateIn {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: popIn 0.35s ease forwards;
+}
+.ish-btn-fill:hover {
+  filter: brightness(1.2);
+}
+.ish-btn-ghost:hover {
+  filter: brightness(1.2);
+}
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-top {
+  margin-top: 60px;
+}
+.padding-top {
+  padding-top: 40px;
+}
+
+.footer-space {
+  padding-bottom: 80px;
+}
+
+.page-footerMob {
+  padding-bottom: 60px;
+}
+
+/* 🔥 GLOBAL POPUP SHAKE */
+@keyframes modalShake {
+  0%   { transform: scale(1); }
+  20%  { transform: scale(1.02) rotate(-1deg); }
+  40%  { transform: scale(1.02) rotate(1deg); }
+  60%  { transform: scale(1.02) rotate(-1deg); }
+  80%  { transform: scale(1.02) rotate(0.5deg); }
+  100% { transform: scale(1); }
+}
+
+.modal-blink .popup,
+.modal-blink .popupmob {
+  animation: modalShake 0.5s ease;
+}

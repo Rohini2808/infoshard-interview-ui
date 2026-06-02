@@ -1,0 +1,2538 @@
+/* ======================================
+   0 LAYOUT CSS
+   ====================================== */
+
+/* Container (token-driven, responsive, fast) */
+.ish-container {
+  box-sizing: border-box;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: var(--ish-space-6);
+}
+
+/* Mobile: 250â€“800px */
+@media (min-width: 250px) and (max-width: 800px) {
+  .ish-container {
+    padding-left: calc(5px + (40 - 5) * ((100vw - 250px) / (800 - 250)));
+    padding-right: calc(5px + (40 - 5) * ((100vw - 250px) / (800 - 250)));
+  }
+}
+
+/* Desktop: 801â€“1800px */
+@media (min-width: 801px) and (max-width: 1800px) {
+  .ish-container {
+    padding-left: calc(10px + (100 - 10) * ((100vw - 801px) / (1800 - 801)));
+    padding-right: calc(10px + (100 - 10) * ((100vw - 801px) / (1800 - 801)));
+  }
+}
+
+/* â‰¥1801px: hard lock */
+@media (min-width: 1801px) {
+  .ish-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}
+
+/* ===============================
+   1 Typography Utilities
+   =============================== */
+
+:root {
+  --ish-font-base: "Plus Jakarta Sans", sans-serif;
+  --ish-line-height: 1.3;
+
+  /*Safe baseline*/
+  --ish-fs-9: 10px;
+  --ish-fs-10: 12px;
+  --ish-fs-12: 14px;
+  --ish-fs-14: 16px;
+  --ish-fs-16: 18px;
+  --ish-fs-18: 20px;
+  --ish-fs-20: 22px;
+  --ish-fs-24: 28px;
+  --ish-fs-28: 32px;
+  --ish-fs-32: 36px;
+  --ish-fs-36: 42px;
+  --ish-fs-40: 46px;
+  --ish-fs-45: 50px;
+}
+
+/* Mobile (250â€“800px) */
+@media (min-width: 250px) and (max-width: 800px) {
+  :root {
+    --ish-fs-9: clamp(
+      8.65px,
+      calc(8.659px + (10 - 8.65) * ((100vw - 250px) / (800 - 250))),
+      10px
+    );
+    --ish-fs-10: clamp(
+      9.31px,
+      calc(9.317px + (12 - 9.31) * ((100vw - 250px) / (800 - 250))),
+      12px
+    );
+    --ish-fs-12: clamp(
+      11.31px,
+      calc(11.317px + (14 - 11.31) * ((100vw - 250px) / (800 - 250))),
+      14px
+    );
+    --ish-fs-14: clamp(
+      13.31px,
+      calc(13.317px + (16 - 13.31) * ((100vw - 250px) / (800 - 250))),
+      16px
+    );
+    --ish-fs-16: clamp(
+      15.31px,
+      calc(15.317px + (18 - 15.31) * ((100vw - 250px) / (800 - 250))),
+      18px
+    );
+    --ish-fs-18: clamp(
+      17.31px,
+      calc(17.317px + (20 - 17.31) * ((100vw - 250px) / (800 - 250))),
+      20px
+    );
+    --ish-fs-20: clamp(
+      19.31px,
+      calc(19.317px + (22 - 19.31) * ((100vw - 250px) / (800 - 250))),
+      22px
+    );
+    --ish-fs-24: clamp(
+      22.63px,
+      calc(22.634px + (28 - 22.63) * ((100vw - 250px) / (800 - 250))),
+      28px
+    );
+    --ish-fs-28: clamp(
+      26.63px,
+      calc(26.634px + (32 - 26.63) * ((100vw - 250px) / (800 - 250))),
+      32px
+    );
+    --ish-fs-32: clamp(
+      30.63px,
+      calc(30.634px + (36 - 30.63) * ((100vw - 250px) / (800 - 250))),
+      36px
+    );
+    --ish-fs-36: clamp(
+      33.95px,
+      calc(33.952px + (42 - 33.95) * ((100vw - 250px) / (800 - 250))),
+      42px
+    );
+    --ish-fs-40: clamp(
+      37.95px,
+      calc(37.952px + (46 - 37.95) * ((100vw - 250px) / (800 - 250))),
+      46px
+    );
+    --ish-fs-45: clamp(
+      43.29px,
+      calc(43.293px + (50 - 43.29) * ((100vw - 250px) / (800 - 250))),
+      50px
+    );
+  }
+}
+
+/* Desktop (801â€“1800px */
+@media (min-width: 801px) and (max-width: 1800px) {
+  :root {
+    --ish-fs-9: clamp(
+      8px,
+      calc(8px + (10 - 8) * ((100vw - 801px) / (1800 - 801))),
+      10px
+    );
+    --ish-fs-10: clamp(
+      9px,
+      calc(9px + (12 - 9) * ((100vw - 801px) / (1800 - 801))),
+      12px
+    );
+    --ish-fs-12: clamp(
+      10px,
+      calc(10px + (14 - 10) * ((100vw - 801px) / (1800 - 801))),
+      14px
+    );
+    --ish-fs-14: clamp(
+      12px,
+      calc(12px + (16 - 12) * ((100vw - 801px) / (1800 - 801))),
+      16px
+    );
+    --ish-fs-16: clamp(
+      14px,
+      calc(14px + (18 - 14) * ((100vw - 801px) / (1800 - 801))),
+      18px
+    );
+    --ish-fs-18: clamp(
+      16px,
+      calc(16px + (20 - 16) * ((100vw - 801px) / (1800 - 801))),
+      20px
+    );
+    --ish-fs-20: clamp(
+      16px,
+      calc(16px + (22 - 16) * ((100vw - 801px) / (1800 - 801))),
+      22px
+    );
+    --ish-fs-24: clamp(
+      18px,
+      calc(18px + (28 - 18) * ((100vw - 801px) / (1800 - 801))),
+      28px
+    );
+    --ish-fs-28: clamp(
+      20px,
+      calc(20px + (32 - 20) * ((100vw - 801px) / (1800 - 801))),
+      32px
+    );
+    --ish-fs-32: clamp(
+      24px,
+      calc(24px + (36 - 24) * ((100vw - 801px) / (1800 - 801))),
+      36px
+    );
+    --ish-fs-36: clamp(
+      28px,
+      calc(28px + (42 - 28) * ((100vw - 801px) / (1800 - 801))),
+      42px
+    );
+    --ish-fs-40: clamp(
+      32px,
+      calc(32px + (46 - 32) * ((100vw - 801px) / (1800 - 801))),
+      46px
+    );
+    --ish-fs-45: clamp(
+      36px,
+      calc(36px + (50 - 36) * ((100vw - 801px) / (1800 - 801))),
+      50px
+    );
+  }
+}
+
+/* Ultrawide Lock (â‰¥1801px) */
+@media (min-width: 1801px) {
+  :root {
+    --ish-fs-9: 10px;
+    --ish-fs-10: 12px;
+    --ish-fs-12: 14px;
+    --ish-fs-14: 16px;
+    --ish-fs-16: 18px;
+    --ish-fs-18: 20px;
+    --ish-fs-20: 22px;
+    --ish-fs-24: 28px;
+    --ish-fs-28: 32px;
+    --ish-fs-32: 36px;
+    --ish-fs-36: 42px;
+    --ish-fs-40: 46px;
+    --ish-fs-45: 50px;
+  }
+}
+
+/* Typography Utilities*/
+.ish-fs-9 {
+  font-size: var(--ish-fs-9);
+}
+.ish-fs-10 {
+  font-size: var(--ish-fs-10);
+}
+.ish-fs-12 {
+  font-size: var(--ish-fs-12);
+}
+.ish-fs-14 {
+  font-size: var(--ish-fs-14);
+}
+.ish-fs-16 {
+  font-size: var(--ish-fs-16);
+}
+.ish-fs-18 {
+  font-size: var(--ish-fs-18);
+}
+.ish-fs-20 {
+  font-size: var(--ish-fs-20);
+}
+.ish-fs-24 {
+  font-size: var(--ish-fs-24);
+}
+.ish-fs-28 {
+  font-size: var(--ish-fs-28);
+}
+.ish-fs-32 {
+  font-size: var(--ish-fs-32);
+}
+.ish-fs-36 {
+  font-size: var(--ish-fs-36);
+}
+.ish-fs-40 {
+  font-size: var(--ish-fs-40);
+}
+.ish-fs-45 {
+  font-size: var(--ish-fs-45);
+}
+
+/* Text alignment */
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.text-justify {
+  text-align: justify;
+}
+
+/* font weight */
+.ish-fw-300 {
+  font-weight: 300;
+}
+.ish-fw-400 {
+  font-weight: 400;
+}
+.ish-fw-500 {
+  font-weight: 500;
+}
+.ish-fw-600 {
+  font-weight: 600;
+}
+.ish-fw-700 {
+  font-weight: 700;
+}
+.ish-fw-800 {
+  font-weight: 800;
+}
+
+/* ======================================
+   2 Spacing CSS
+   ====================================== */
+
+:root {
+  --ish-space-0: 0px;
+  --ish-space-2: 2px;
+  --ish-space-4: 4px;
+  --ish-space-6: 6px;
+  --ish-space-8: 8px;
+  --ish-space-10: 10px;
+  --ish-space-12: 12px;
+  --ish-space-14: 14px;
+  --ish-space-16: 16px;
+  --ish-space-18: 18px;
+  --ish-space-20: 20px;
+  --ish-space-24: 24px;
+  --ish-space-28: 28px;
+  --ish-space-32: 32px;
+  --ish-space-40: 40px;
+  --ish-space-60: 60px;
+  --ish-space-80: 80px;
+  --ish-space-100: 100px;
+  --ish-space-120: 120px;
+}
+
+/* Mobile (â‰¤800px)*/
+@media (max-width: 800px) {
+  :root {
+    --ish-space-0: 0px;
+    --ish-space-2: clamp(
+      1.5px,
+      calc(1.5px + (3.46 - 1.5) * ((100vw - 250px) / (800 - 250))),
+      3.46px
+    );
+    --ish-space-4: clamp(
+      3.5px,
+      calc(3.5px + (5.46 - 3.5) * ((100vw - 250px) / (800 - 250))),
+      5.46px
+    );
+    --ish-space-6: clamp(
+      5.5px,
+      calc(5.5px + (7.46 - 5.5) * ((100vw - 250px) / (800 - 250))),
+      7.46px
+    );
+    --ish-space-8: clamp(
+      7px,
+      calc(7px + (10.92 - 7) * ((100vw - 250px) / (800 - 250))),
+      10.92px
+    );
+    --ish-space-10: clamp(
+      9px,
+      calc(9px + (12.92 - 9) * ((100vw - 250px) / (800 - 250))),
+      12.92px
+    );
+    --ish-space-12: clamp(
+      11px,
+      calc(11px + (14.92 - 11) * ((100vw - 250px) / (800 - 250))),
+      14.92px
+    );
+    --ish-space-14: clamp(
+      13px,
+      calc(13px + (16.92 - 13) * ((100vw - 250px) / (800 - 250))),
+      16.92px
+    );
+    --ish-space-16: clamp(
+      15px,
+      calc(15px + (18.92 - 15) * ((100vw - 250px) / (800 - 250))),
+      18.92px
+    );
+    --ish-space-18: clamp(
+      17px,
+      calc(17px + (20.92 - 17) * ((100vw - 250px) / (800 - 250))),
+      20.92px
+    );
+    --ish-space-20: clamp(
+      19px,
+      calc(19px + (22.92 - 19) * ((100vw - 250px) / (800 - 250))),
+      22.92px
+    );
+    --ish-space-24: clamp(
+      22px,
+      calc(22px + (29.85 - 22) * ((100vw - 250px) / (800 - 250))),
+      29.85px
+    );
+    --ish-space-28: clamp(
+      26px,
+      calc(26px + (33.85 - 26) * ((100vw - 250px) / (800 - 250))),
+      33.85px
+    );
+    --ish-space-32: clamp(
+      30px,
+      calc(30px + (37.85 - 30) * ((100vw - 250px) / (800 - 250))),
+      37.85px
+    );
+    --ish-space-40: clamp(
+      37px,
+      calc(37px + (48.78 - 37) * ((100vw - 250px) / (800 - 250))),
+      48.78px
+    );
+    --ish-space-60: clamp(
+      56px,
+      calc(56px + (71.71 - 56) * ((100vw - 250px) / (800 - 250))),
+      71.71px
+    );
+    --ish-space-80: clamp(
+      75px,
+      calc(75px + (94.64 - 75) * ((100vw - 250px) / (800 - 250))),
+      94.64px
+    );
+  }
+}
+
+/* Desktop (â‰¥801px) fluid */
+@media (min-width: 801px) {
+  :root {
+    --ish-space-0: 0px;
+    --ish-space-2: clamp(
+      1.36px,
+      calc(1.36px + (2.36 - 1.36) * ((100vw - 801px) / (1800 - 801))),
+      2.36px
+    );
+    --ish-space-4: clamp(
+      2.72px,
+      calc(2.72px + (4.72 - 2.72) * ((100vw - 801px) / (1800 - 801))),
+      4.72px
+    );
+    --ish-space-6: clamp(
+      4.08px,
+      calc(4.08px + (7.08 - 4.08) * ((100vw - 801px) / (1800 - 801))),
+      7.08px
+    );
+    --ish-space-8: clamp(
+      5.44px,
+      calc(5.44px + (9.44 - 5.44) * ((100vw - 801px) / (1800 - 801))),
+      9.44px
+    );
+    --ish-space-10: clamp(
+      6.8px,
+      calc(6.8px + (11.8 - 6.8) * ((100vw - 801px) / (1800 - 801))),
+      11.8px
+    );
+    --ish-space-12: clamp(
+      8.16px,
+      calc(8.16px + (14.16 - 8.16) * ((100vw - 801px) / (1800 - 801))),
+      14.16px
+    );
+    --ish-space-14: clamp(
+      9.52px,
+      calc(9.52px + (16.52 - 9.52) * ((100vw - 801px) / (1800 - 801))),
+      16.52px
+    );
+    --ish-space-16: clamp(
+      10.88px,
+      calc(10.88px + (18.88 - 10.88) * ((100vw - 801px) / (1800 - 801))),
+      18.88px
+    );
+    --ish-space-18: clamp(
+      12.24px,
+      calc(12.24px + (21.24 - 12.24) * ((100vw - 801px) / (1800 - 801))),
+      21.24px
+    );
+    --ish-space-20: clamp(
+      13.6px,
+      calc(13.6px + (23.6 - 13.6) * ((100vw - 801px) / (1800 - 801))),
+      23.6px
+    );
+    --ish-space-24: clamp(
+      16.32px,
+      calc(16.32px + (28.32 - 16.32) * ((100vw - 801px) / (1800 - 801))),
+      28.32px
+    );
+    --ish-space-28: clamp(
+      19.05px,
+      calc(19.05px + (33.05 - 19.05) * ((100vw - 801px) / (1800 - 801))),
+      33.05px
+    );
+    --ish-space-32: clamp(
+      21.77px,
+      calc(21.77px + (37.77 - 21.77) * ((100vw - 801px) / (1800 - 801))),
+      37.77px
+    );
+    --ish-space-40: clamp(
+      27.21px,
+      calc(27.21px + (47.21 - 27.21) * ((100vw - 801px) / (1800 - 801))),
+      47.21px
+    );
+    --ish-space-60: clamp(
+      40.81px,
+      calc(40.81px + (70.81 - 40.81) * ((100vw - 801px) / (1800 - 801))),
+      70.81px
+    );
+    --ish-space-80: clamp(
+      54.41px,
+      calc(54.41px + (94.41 - 54.41) * ((100vw - 801px) / (1800 - 801))),
+      94.41px
+    );
+    --ish-space-100: clamp(
+      68.02px,
+      calc(68.02px + (118.02 - 68.02) * ((100vw - 801px) / (1800 - 801))),
+      118.02px
+    );
+    --ish-space-120: clamp(
+      81.62px,
+      calc(81.62px + (141.62 - 81.62) * ((100vw - 801px) / (1800 - 801))),
+      141.62px
+    );
+  }
+}
+
+/* PADDING All sides */
+.ish-p-0 {
+  padding: var(--ish-space-0);
+}
+.ish-p-2 {
+  padding: var(--ish-space-2);
+}
+.ish-p-4 {
+  padding: var(--ish-space-4);
+}
+.ish-p-6 {
+  padding: var(--ish-space-6);
+}
+.ish-p-8 {
+  padding: var(--ish-space-8);
+}
+.ish-p-10 {
+  padding: var(--ish-space-10);
+}
+.ish-p-12 {
+  padding: var(--ish-space-12);
+}
+.ish-p-14 {
+  padding: var(--ish-space-14);
+}
+.ish-p-16 {
+  padding: var(--ish-space-16);
+}
+.ish-p-18 {
+  padding: var(--ish-space-18);
+}
+.ish-p-20 {
+  padding: var(--ish-space-20);
+}
+.ish-p-24 {
+  padding: var(--ish-space-24);
+}
+.ish-p-28 {
+  padding: var(--ish-space-28);
+}
+.ish-p-32 {
+  padding: var(--ish-space-32);
+}
+.ish-p-40 {
+  padding: var(--ish-space-40);
+}
+.ish-p-60 {
+  padding: var(--ish-space-60);
+}
+.ish-p-80 {
+  padding: var(--ish-space-80);
+}
+.ish-p-100 {
+  padding: var(--ish-space-100);
+}
+.ish-p-120 {
+  padding: var(--ish-space-120);
+}
+
+/* Axis */
+.ish-py-2 {
+  padding-top: var(--ish-space-2);
+  padding-bottom: var(--ish-space-2);
+}
+.ish-py-4 {
+  padding-top: var(--ish-space-4);
+  padding-bottom: var(--ish-space-4);
+}
+.ish-py-8 {
+  padding-top: var(--ish-space-8);
+  padding-bottom: var(--ish-space-8);
+}
+.ish-py-12 {
+  padding-top: var(--ish-space-12);
+  padding-bottom: var(--ish-space-12);
+}
+.ish-py-16 {
+  padding-top: var(--ish-space-16);
+  padding-bottom: var(--ish-space-16);
+}
+.ish-py-20 {
+  padding-top: var(--ish-space-20);
+  padding-bottom: var(--ish-space-20);
+}
+.ish-py-24 {
+  padding-top: var(--ish-space-24);
+  padding-bottom: var(--ish-space-24);
+}
+.ish-py-32 {
+  padding-top: var(--ish-space-32);
+  padding-bottom: var(--ish-space-32);
+}
+.ish-py-40 {
+  padding-top: var(--ish-space-40);
+  padding-bottom: var(--ish-space-40);
+}
+
+.ish-px-2 {
+  padding-left: var(--ish-space-2);
+  padding-right: var(--ish-space-2);
+}
+.ish-px-4 {
+  padding-left: var(--ish-space-4);
+  padding-right: var(--ish-space-4);
+}
+.ish-px-8 {
+  padding-left: var(--ish-space-8);
+  padding-right: var(--ish-space-8);
+}
+.ish-px-12 {
+  padding-left: var(--ish-space-12);
+  padding-right: var(--ish-space-12);
+}
+.ish-px-16 {
+  padding-left: var(--ish-space-16);
+  padding-right: var(--ish-space-16);
+}
+.ish-px-20 {
+  padding-left: var(--ish-space-20);
+  padding-right: var(--ish-space-20);
+}
+.ish-px-24 {
+  padding-left: var(--ish-space-24);
+  padding-right: var(--ish-space-24);
+}
+.ish-px-32 {
+  padding-left: var(--ish-space-32);
+  padding-right: var(--ish-space-32);
+}
+.ish-px-40 {
+  padding-left: var(--ish-space-40);
+  padding-right: var(--ish-space-40);
+}
+
+/* Individual sides */
+.ish-pt-0 {
+  padding-top: var(--ish-space-0);
+}
+.ish-pt-2 {
+  padding-top: var(--ish-space-2);
+}
+.ish-pt-4 {
+  padding-top: var(--ish-space-4);
+}
+.ish-pt-6 {
+  padding-top: var(--ish-space-6);
+}
+.ish-pt-8 {
+  padding-top: var(--ish-space-8);
+}
+.ish-pt-12 {
+  padding-top: var(--ish-space-12);
+}
+.ish-pt-16 {
+  padding-top: var(--ish-space-16);
+}
+.ish-pt-20 {
+  padding-top: var(--ish-space-20);
+}
+.ish-pt-24 {
+  padding-top: var(--ish-space-24);
+}
+
+.ish-pr-2 {
+  padding-right: var(--ish-space-2);
+}
+.ish-pr-4 {
+  padding-right: var(--ish-space-4);
+}
+.ish-pr-8 {
+  padding-right: var(--ish-space-8);
+}
+.ish-pr-12 {
+  padding-right: var(--ish-space-12);
+}
+.ish-pr-16 {
+  padding-right: var(--ish-space-16);
+}
+.ish-pr-20 {
+  padding-right: var(--ish-space-20);
+}
+
+.ish-pb-2 {
+  padding-bottom: var(--ish-space-2);
+}
+.ish-pb-4 {
+  padding-bottom: var(--ish-space-4);
+}
+.ish-pb-8 {
+  padding-bottom: var(--ish-space-8);
+}
+.ish-pb-12 {
+  padding-bottom: var(--ish-space-12);
+}
+.ish-pb-16 {
+  padding-bottom: var(--ish-space-16);
+}
+.ish-pb-20 {
+  padding-bottom: var(--ish-space-20);
+}
+.ish-pb-24 {
+  padding-bottom: var(--ish-space-24);
+}
+
+.ish-pl-2 {
+  padding-left: var(--ish-space-2);
+}
+.ish-pl-4 {
+  padding-left: var(--ish-space-4);
+}
+.ish-pl-8 {
+  padding-left: var(--ish-space-8);
+}
+.ish-pl-12 {
+  padding-left: var(--ish-space-12);
+}
+.ish-pl-16 {
+  padding-left: var(--ish-space-16);
+}
+.ish-pl-20 {
+  padding-left: var(--ish-space-20);
+}
+
+/* MARGIN All sides */
+
+.ish-m-0 {
+  margin: var(--ish-space-0);
+}
+.ish-m-2 {
+  margin: var(--ish-space-2);
+}
+.ish-m-4 {
+  margin: var(--ish-space-4);
+}
+.ish-m-6 {
+  margin: var(--ish-space-6);
+}
+.ish-m-8 {
+  margin: var(--ish-space-8);
+}
+.ish-m-10 {
+  margin: var(--ish-space-10);
+}
+.ish-m-12 {
+  margin: var(--ish-space-12);
+}
+.ish-m-14 {
+  margin: var(--ish-space-14);
+}
+.ish-m-16 {
+  margin: var(--ish-space-16);
+}
+.ish-m-18 {
+  margin: var(--ish-space-18);
+}
+.ish-m-20 {
+  margin: var(--ish-space-20);
+}
+.ish-m-24 {
+  margin: var(--ish-space-24);
+}
+.ish-m-28 {
+  margin: var(--ish-space-28);
+}
+.ish-m-32 {
+  margin: var(--ish-space-32);
+}
+.ish-m-40 {
+  margin: var(--ish-space-40);
+}
+.ish-m-60 {
+  margin: var(--ish-space-60);
+}
+.ish-m-80 {
+  margin: var(--ish-space-80);
+}
+.ish-m-100 {
+  margin: var(--ish-space-100);
+}
+.ish-m-120 {
+  margin: var(--ish-space-120);
+}
+
+/* Axis */
+.ish-my-2 {
+  margin-top: var(--ish-space-2);
+  margin-bottom: var(--ish-space-2);
+}
+.ish-my-4 {
+  margin-top: var(--ish-space-4);
+  margin-bottom: var(--ish-space-4);
+}
+.ish-my-6 {
+  margin-top: var(--ish-space-6);
+  margin-bottom: var(--ish-space-6);
+}
+.ish-my-8 {
+  margin-top: var(--ish-space-8);
+  margin-bottom: var(--ish-space-8);
+}
+.ish-my-10 {
+  margin-top: var(--ish-space-10);
+  margin-bottom: var(--ish-space-10);
+}
+.ish-my-12 {
+  margin-top: var(--ish-space-12);
+  margin-bottom: var(--ish-space-12);
+}
+.ish-my-16 {
+  margin-top: var(--ish-space-16);
+  margin-bottom: var(--ish-space-16);
+}
+.ish-my-20 {
+  margin-top: var(--ish-space-20);
+  margin-bottom: var(--ish-space-20);
+}
+.ish-my-24 {
+  margin-top: var(--ish-space-24);
+  margin-bottom: var(--ish-space-24);
+}
+.ish-my-32 {
+  margin-top: var(--ish-space-32);
+  margin-bottom: var(--ish-space-32);
+}
+.ish-my-40 {
+  margin-left: var(--ish-space-40);
+  margin-right: var(--ish-space-40);
+}
+
+/* Margin X (left + right) */
+.ish-mx-2 {
+  margin-left: var(--ish-space-2);
+  margin-right: var(--ish-space-2);
+}
+.ish-mx-4 {
+  margin-left: var(--ish-space-4);
+  margin-right: var(--ish-space-4);
+}
+.ish-mx-6 {
+  margin-left: var(--ish-space-6);
+  margin-right: var(--ish-space-6);
+}
+.ish-mx-8 {
+  margin-left: var(--ish-space-8);
+  margin-right: var(--ish-space-8);
+}
+.ish-mx-10 {
+  margin-left: var(--ish-space-10);
+  margin-right: var(--ish-space-10);
+}
+.ish-mx-12 {
+  margin-left: var(--ish-space-12);
+  margin-right: var(--ish-space-12);
+}
+.ish-mx-16 {
+  margin-left: var(--ish-space-16);
+  margin-right: var(--ish-space-16);
+}
+.ish-mx-20 {
+  margin-left: var(--ish-space-20);
+  margin-right: var(--ish-space-20);
+}
+.ish-mx-24 {
+  margin-left: var(--ish-space-24);
+  margin-right: var(--ish-space-24);
+}
+.ish-mx-32 {
+  margin-left: var(--ish-space-32);
+  margin-right: var(--ish-space-32);
+}
+.ish-mx-40 {
+  margin-left: var(--ish-space-40);
+  margin-right: var(--ish-space-40);
+}
+
+/* Individual sides */
+.ish-mt-2 {
+  margin-top: var(--ish-space-2);
+}
+.ish-mt-4 {
+  margin-top: var(--ish-space-4);
+}
+.ish-mt-6 {
+  margin-top: var(--ish-space-6);
+}
+.ish-mt-8 {
+  margin-top: var(--ish-space-8);
+}
+.ish-mt-10 {
+  margin-top: var(--ish-space-10);
+}
+.ish-mt-12 {
+  margin-top: var(--ish-space-12);
+}
+.ish-mt-16 {
+  margin-top: var(--ish-space-16);
+}
+.ish-mt-20 {
+  margin-top: var(--ish-space-20);
+}
+.ish-mt-24 {
+  margin-top: var(--ish-space-24);
+}
+.ish-mt-32 {
+  margin-top: var(--ish-space-32);
+}
+.ish-mt-40 {
+  margin-top: var(--ish-space-40);
+}
+
+.ish-mr-2 {
+  margin-right: var(--ish-space-2);
+}
+.ish-mr-4 {
+  margin-right: var(--ish-space-4);
+}
+.ish-mr-8 {
+  margin-right: var(--ish-space-8);
+}
+.ish-mr-10 {
+  margin-right: var(--ish-space-10);
+}
+.ish-mr-12 {
+  margin-right: var(--ish-space-12);
+}
+.ish-mr-20 {
+  margin-right: var(--ish-space-20);
+}
+
+.ish-mb-2 {
+  margin-bottom: var(--ish-space-2);
+}
+.ish-mb-4 {
+  margin-bottom: var(--ish-space-4);
+}
+.ish-mb-8 {
+  margin-bottom: var(--ish-space-8);
+}
+.ish-mb-10 {
+  margin-bottom: var(--ish-space-10);
+}
+.ish-mb-12 {
+  margin-bottom: var(--ish-space-12);
+}
+.ish-mb-16 {
+  margin-bottom: var(--ish-space-16);
+}
+.ish-mb-20 {
+  margin-bottom: var(--ish-space-20);
+}
+.ish-mb-24 {
+  margin-bottom: var(--ish-space-24);
+}
+.ish-mb-32 {
+  margin-bottom: var(--ish-space-32);
+}
+.ish-mb-40 {
+  margin-bottom: var(--ish-space-40);
+}
+
+.ish-ml-2 {
+  margin-left: var(--ish-space-2);
+}
+.ish-ml-4 {
+  margin-left: var(--ish-space-4);
+}
+.ish-ml-8 {
+  margin-left: var(--ish-space-8);
+}
+.ish-ml-10 {
+  margin-left: var(--ish-space-10);
+}
+.ish-ml-12 {
+  margin-left: var(--ish-space-12);
+}
+.ish-ml-20 {
+  margin-left: var(--ish-space-20);
+}
+
+/* spacing.css - Gap Utilities */
+.ish-gap-0 {
+  gap: var(--ish-space-0);
+}
+.ish-gap-2 {
+  gap: var(--ish-space-2);
+}
+.ish-gap-4 {
+  gap: var(--ish-space-4);
+}
+.ish-gap-6 {
+  gap: var(--ish-space-6);
+}
+.ish-gap-8 {
+  gap: var(--ish-space-8);
+}
+.ish-gap-10 {
+  gap: var(--ish-space-10);
+}
+.ish-gap-12 {
+  gap: var(--ish-space-12);
+}
+.ish-gap-14 {
+  gap: var(--ish-space-14);
+}
+.ish-gap-16 {
+  gap: var(--ish-space-16);
+}
+.ish-gap-20 {
+  gap: var(--ish-space-20);
+}
+.ish-gap-24 {
+  gap: var(--ish-space-24);
+}
+.ish-gap-32 {
+  gap: var(--ish-space-32);
+}
+.ish-gap-40 {
+  gap: var(--ish-space-40);
+}
+
+/* ======================================
+   3 RADIUS CSS
+   ====================================== */
+
+/* Base fallback */
+:root {
+  --ish-radius-0: 0px;
+  --ish-radius-2: 2px;
+  --ish-radius-4: 4px;
+  --ish-radius-6: 6px;
+  --ish-radius-8: 8px;
+  --ish-radius-10: 10px;
+  --ish-radius-12: 12px;
+  --ish-radius-14: 14px;
+  --ish-radius-16: 16px;
+  --ish-radius-20: 20px;
+  --ish-radius-24: 24px;
+  --ish-radius-28: 28px;
+  --ish-radius-32: 32px;
+  --ish-radius-40: 40px;
+  --ish-radius-full: 999px;
+}
+
+/* Mobile 250â†’800px  */
+@media (max-width: 800px) {
+  :root {
+    --ish-radius-0: 0px;
+    --ish-radius-2: clamp(
+      1.3px,
+      calc(1.3px + (4.1 - 1.3) * ((100vw - 250px) / (800 - 250))),
+      4.1px
+    );
+    --ish-radius-4: clamp(
+      3px,
+      calc(3px + (7 - 3) * ((100vw - 250px) / (800 - 250))),
+      7px
+    );
+    --ish-radius-6: clamp(
+      4px,
+      calc(4px + (9.9 - 4) * ((100vw - 250px) / (800 - 250))),
+      9.9px
+    );
+    --ish-radius-8: clamp(
+      6px,
+      calc(6px + (12.9 - 6) * ((100vw - 250px) / (800 - 250))),
+      12.9px
+    );
+    --ish-radius-10: clamp(
+      8px,
+      calc(8px + (14.9 - 8) * ((100vw - 250px) / (800 - 250))),
+      14.9px
+    );
+    --ish-radius-12: clamp(
+      10px,
+      calc(10px + (16.9 - 10) * ((100vw - 250px) / (800 - 250))),
+      16.9px
+    );
+    --ish-radius-14: clamp(
+      12px,
+      calc(12px + (18.9 - 12) * ((100vw - 250px) / (800 - 250))),
+      18.9px
+    );
+    --ish-radius-16: clamp(
+      14px,
+      calc(14px + (21.9 - 14) * ((100vw - 250px) / (800 - 250))),
+      21.9px
+    );
+    --ish-radius-20: clamp(
+      18px,
+      calc(18px + (25.9 - 18) * ((100vw - 250px) / (800 - 250))),
+      25.9px
+    );
+    --ish-radius-24: clamp(
+      20px,
+      calc(20px + (31.8 - 20) * ((100vw - 250px) / (800 - 250))),
+      31.8px
+    );
+    --ish-radius-28: clamp(
+      24px,
+      calc(24px + (35.8 - 24) * ((100vw - 250px) / (800 - 250))),
+      35.8px
+    );
+    --ish-radius-32: clamp(
+      26px,
+      calc(26px + (39.7 - 26) * ((100vw - 250px) / (800 - 250))),
+      39.7px
+    );
+    --ish-radius-40: clamp(
+      32px,
+      calc(32px + (50.6 - 32) * ((100vw - 250px) / (800 - 250))),
+      50.6px
+    );
+    --ish-radius-full: 999px;
+  }
+}
+
+/* Desktop 801â†’1800px */
+@media (min-width: 801px) {
+  :root {
+    --ish-radius-0: 0px;
+    --ish-radius-2: clamp(
+      1.3px,
+      calc(1.3px + (2.8 - 1.3) * ((100vw - 801px) / (1800 - 801))),
+      2.8px
+    );
+    --ish-radius-4: clamp(
+      2.7px,
+      calc(2.7px + (5.5 - 2.7) * ((100vw - 801px) / (1800 - 801))),
+      5.5px
+    );
+    --ish-radius-6: clamp(
+      4px,
+      calc(4px + (8.3 - 4) * ((100vw - 801px) / (1800 - 801))),
+      8.3px
+    );
+    --ish-radius-8: clamp(
+      5.4px,
+      calc(5.4px + (11 - 5.4) * ((100vw - 801px) / (1800 - 801))),
+      11px
+    );
+    --ish-radius-10: clamp(
+      6.8px,
+      calc(6.8px + (13.8 - 6.8) * ((100vw - 801px) / (1800 - 801))),
+      13.8px
+    );
+    --ish-radius-12: clamp(
+      8.2px,
+      calc(8.2px + (16.5 - 8.2) * ((100vw - 801px) / (1800 - 801))),
+      16.5px
+    );
+    --ish-radius-14: clamp(
+      9.5px,
+      calc(9.5px + (18.9 - 9.5) * ((100vw - 801px) / (1800 - 801))),
+      18.9px
+    );
+    --ish-radius-16: clamp(
+      10.9px,
+      calc(10.9px + (21.6 - 10.9) * ((100vw - 801px) / (1800 - 801))),
+      21.6px
+    );
+    --ish-radius-20: clamp(
+      13.6px,
+      calc(13.6px + (27 - 13.6) * ((100vw - 801px) / (1800 - 801))),
+      27px
+    );
+    --ish-radius-24: clamp(
+      16.3px,
+      calc(16.3px + (32.4 - 16.3) * ((100vw - 801px) / (1800 - 801))),
+      32.4px
+    );
+    --ish-radius-28: clamp(
+      19px,
+      calc(19px + (37.7 - 19) * ((100vw - 801px) / (1800 - 801))),
+      37.7px
+    );
+    --ish-radius-32: clamp(
+      21.8px,
+      calc(21.8px + (43.1 - 21.8) * ((100vw - 801px) / (1800 - 801))),
+      43.1px
+    );
+    --ish-radius-40: clamp(
+      27.2px,
+      calc(27.2px + (54 - 27.2) * ((100vw - 801px) / (1800 - 801))),
+      54px
+    );
+    --ish-radius-full: 999px;
+  }
+}
+
+/* Radius utilities */
+.ish-r-0 {
+  border-radius: var(--ish-radius-0);
+}
+.ish-r-2 {
+  border-radius: var(--ish-radius-2);
+}
+.ish-r-4 {
+  border-radius: var(--ish-radius-4);
+}
+.ish-r-6 {
+  border-radius: var(--ish-radius-6);
+}
+.ish-r-8 {
+  border-radius: var(--ish-radius-8);
+}
+.ish-r-10 {
+  border-radius: var(--ish-radius-10);
+}
+.ish-r-12 {
+  border-radius: var(--ish-radius-12);
+}
+.ish-r-14 {
+  border-radius: var(--ish-radius-14);
+}
+.ish-r-16 {
+  border-radius: var(--ish-radius-16);
+}
+.ish-r-20 {
+  border-radius: var(--ish-radius-20);
+}
+.ish-r-24 {
+  border-radius: var(--ish-radius-24);
+}
+.ish-r-28 {
+  border-radius: var(--ish-radius-28);
+}
+.ish-r-32 {
+  border-radius: var(--ish-radius-32);
+}
+.ish-r-40 {
+  border-radius: var(--ish-radius-40);
+}
+.ish-r-full {
+  border-radius: var(--ish-radius-full);
+}
+
+/* ======================================
+   4 Box SHADOW CSS
+   ====================================== */
+
+/* Base + defaults */
+:root {
+  --ish-sh-1-y: 3px;
+  --ish-sh-1-blur: 6px;
+  --ish-sh-2-y: 6px;
+  --ish-sh-2-blur: 18px;
+  --ish-sh-3-y: 12px;
+  --ish-sh-3-blur: 36px;
+  --ish-sh-4-y: 16px;
+  --ish-sh-4-blur: 48px;
+}
+
+/* Mobile: 250â€“800 */
+@media (min-width: 250px) and (max-width: 800px) {
+  :root {
+    --ish-sh-1-y: clamp(
+      1px,
+      calc(1px + (2 - 1) * ((100vw - 250px) / (800 - 250))),
+      2px
+    );
+    --ish-sh-1-blur: clamp(
+      2px,
+      calc(2px + (4 - 2) * ((100vw - 250px) / (800 - 250))),
+      4px
+    );
+
+    --ish-sh-2-y: clamp(
+      2px,
+      calc(2px + (4 - 2) * ((100vw - 250px) / (800 - 250))),
+      4px
+    );
+    --ish-sh-2-blur: clamp(
+      6px,
+      calc(6px + (12 - 6) * ((100vw - 250px) / (800 - 250))),
+      12px
+    );
+
+    --ish-sh-3-y: clamp(
+      4px,
+      calc(4px + (8 - 4) * ((100vw - 250px) / (800 - 250))),
+      8px
+    );
+    --ish-sh-3-blur: clamp(
+      12px,
+      calc(12px + (24 - 12) * ((100vw - 250px) / (800 - 250))),
+      24px
+    );
+
+    --ish-sh-4-y: clamp(
+      8px,
+      calc(8px + (12 - 8) * ((100vw - 250px) / (800 - 250))),
+      12px
+    );
+    --ish-sh-4-blur: clamp(
+      24px,
+      calc(24px + (36 - 24) * ((100vw - 250px) / (800 - 250))),
+      36px
+    );
+  }
+}
+
+/* Desktop: 801â€“1800 */
+@media (min-width: 801px) and (max-width: 1800px) {
+  :root {
+    --ish-sh-1-y: clamp(
+      2px,
+      calc(2px + (3 - 2) * ((100vw - 801px) / (1800 - 801))),
+      3px
+    );
+    --ish-sh-1-blur: clamp(
+      4px,
+      calc(4px + (6 - 4) * ((100vw - 801px) / (1800 - 801))),
+      6px
+    );
+
+    --ish-sh-2-y: clamp(
+      4px,
+      calc(4px + (6 - 4) * ((100vw - 801px) / (1800 - 801))),
+      6px
+    );
+    --ish-sh-2-blur: clamp(
+      12px,
+      calc(12px + (18 - 12) * ((100vw - 801px) / (1800 - 801))),
+      18px
+    );
+
+    --ish-sh-3-y: clamp(
+      8px,
+      calc(8px + (12 - 8) * ((100vw - 801px) / (1800 - 801))),
+      12px
+    );
+    --ish-sh-3-blur: clamp(
+      24px,
+      calc(24px + (36 - 24) * ((100vw - 801px) / (1800 - 801))),
+      36px
+    );
+
+    --ish-sh-4-y: clamp(
+      12px,
+      calc(12px + (16 - 12) * ((100vw - 801px) / (1800 - 801))),
+      16px
+    );
+    --ish-sh-4-blur: clamp(
+      36px,
+      calc(36px + (48 - 36) * ((100vw - 801px) / (1800 - 801))),
+      48px
+    );
+  }
+}
+
+/* Apply (defaults to level 2 if no level class used) */
+.ish-sh {
+  box-shadow: 0 var(--ish-sh-y, var(--ish-sh-2-y))
+    var(--ish-sh-blur, var(--ish-sh-2-blur)) 0
+    rgb(var(--ish-shadow-rgb) / var(--ish-shadow-a));
+}
+
+/* Levels */
+.ish-sh-0 {
+  box-shadow: none !important;
+}
+.ish-sh-1 {
+  --ish-sh-y: var(--ish-sh-1-y);
+  --ish-sh-blur: var(--ish-sh-1-blur);
+}
+.ish-sh-2 {
+  --ish-sh-y: var(--ish-sh-2-y);
+  --ish-sh-blur: var(--ish-sh-2-blur);
+}
+.ish-sh-3 {
+  --ish-sh-y: var(--ish-sh-3-y);
+  --ish-sh-blur: var(--ish-sh-3-blur);
+}
+.ish-sh-4 {
+  --ish-sh-y: var(--ish-sh-4-y);
+  --ish-sh-blur: var(--ish-sh-4-blur);
+}
+
+/* Strength (optional) */
+.ish-sh-soft {
+  --ish-shadow-a: 0.12;
+}
+.ish-sh-medium {
+  --ish-shadow-a: 0.18;
+} /* default */
+.ish-sh-strong {
+  --ish-shadow-a: 0.28;
+}
+
+/* Color variants (optional) â€“ expect tokens defined in variables file */
+.ish-sh-color-default {
+  --ish-shadow-rgb: var(--ish-shadow-rgb);
+}
+.ish-sh-color-brand {
+  --ish-shadow-rgb: var(--ish-shadow-rgb-brand, var(--ish-shadow-rgb));
+}
+.ish-sh-color-muted {
+  --ish-shadow-rgb: var(--ish-shadow-rgb-muted, var(--ish-shadow-rgb));
+}
+
+/* ======================================
+   5 BORDER CSS
+   ====================================== */
+
+/* Base */
+.ish-b {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--ish-border-default);
+}
+.ish-b-none {
+  border-width: 0;
+  border-style: none;
+}
+
+/* ========== Widths (all sides) ========== */
+.ish-b-0 {
+  border-width: 0;
+}
+.ish-b-0-5 {
+  border-width: 0.5px;
+}
+.ish-b-1 {
+  border-width: 1px;
+}
+.ish-b-2 {
+  border-width: 2px;
+}
+.ish-b-3 {
+  border-width: 3px;
+}
+.ish-b-4 {
+  border-width: 4px;
+}
+
+/* ========== Sides (default 1px solid, token color) ========== */
+.ish-b-t {
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--ish-border-default);
+}
+.ish-b-r {
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: var(--ish-border-default);
+}
+.ish-b-b {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--ish-border-default);
+}
+.ish-b-l {
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: var(--ish-border-default);
+}
+
+/* Side width helpers (inherit style & color) */
+.ish-b-t-0 {
+  border-top-width: 0;
+}
+.ish-b-r-0 {
+  border-right-width: 0;
+}
+.ish-b-b-0 {
+  border-bottom-width: 0;
+}
+.ish-b-l-0 {
+  border-left-width: 0;
+}
+.ish-b-t-2 {
+  border-top-width: 2px;
+}
+.ish-b-r-2 {
+  border-right-width: 2px;
+}
+.ish-b-b-2 {
+  border-bottom-width: 2px;
+}
+.ish-b-l-2 {
+  border-left-width: 2px;
+}
+
+/* ========== Styles ========== */
+.ish-b-dashed {
+  border-style: dashed;
+}
+.ish-b-dotted {
+  border-style: dotted;
+}
+
+/* ========== Color utilities ========== */
+/* Neutral */
+.ish-b-default {
+  border-color: var(--ish-border-default);
+}
+.ish-b-dark {
+  border-color: var(--ish-border-dark);
+}
+
+/* Brand & states (pull from central variables) */
+.ish-b-primary {
+  border-color: var(--ish-primary);
+}
+.ish-b-muted {
+  border-color: var(--ish-muted);
+}
+.ish-b-success {
+  border-color: var(--ish-success);
+}
+.ish-b-warning {
+  border-color: var(--ish-warning);
+}
+.ish-b-error {
+  border-color: var(--ish-error);
+}
+.ish-b-info {
+  border-color: var(--ish-info);
+}
+
+/* =========================================
+   6 COLOR THEME
+   ========================================= */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand */
+  --ish-primary: #1066c2;
+  --ish-primary-dark: #0e4682;
+  --ish-secondary: #ff3b30;
+
+  /* Neutrals / Surfaces (light) */
+  --ish-bg: #ffffff;
+  --ish-surface: #ffffff;
+  --ish-surface-2: #f6f7f9;
+  --ish-border-default: #e6e8eb;
+  --ish-text: #111111;
+  --ish-muted: #6b7280;
+
+  /* On colors */
+  --ish-on-primary: #ffffff;
+  --ish-on-muted: #111111;
+
+  /* Semantic */
+  --ish-success: #16a34a;
+  --ish-warning: #f59e0b;
+  --ish-error: #ef4444;
+  --ish-info: #0ea5e9;
+}
+
+/* System dark preference (only when user hasn't manually set data-theme="light") */
+
+/* Manual override â€“ always wins over system setting */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ish-bg: #0b0f14;
+  --ish-surface: #0b0f14;
+  --ish-surface-2: #121821;
+  --ish-border: #2a3442;
+  --ish-text: #e7eaf0;
+  --ish-muted: #9ca3af;
+
+  --ish-primary: #66a8ff;
+  --ish-primary-dark: #3b82f6;
+  --ish-on-primary: #0b0f14;
+}
+
+/* UTILITIES */
+
+/* Backgrounds */
+.bg-bg {
+  background: var(--ish-bg);
+}
+.bg-surface {
+  background: var(--ish-surface);
+}
+.bg-surface-2 {
+  background: var(--ish-surface-2);
+}
+.bg-primary {
+  background: var(--ish-primary);
+  color: var(--ish-on-primary);
+}
+.bg-success {
+  background: var(--ish-success);
+  color: #fff;
+}
+.bg-warning {
+  background: var(--ish-warning);
+  color: #111;
+}
+.bg-error {
+  background: var(--ish-error);
+  color: #fff;
+}
+.bg-info {
+  background: var(--ish-info);
+  color: #0b0f14;
+}
+
+/* Text */
+.text {
+  color: var(--ish-text);
+}
+.text-muted {
+  color: var(--ish-muted);
+}
+.text-primary {
+  color: var(--ish-primary);
+}
+.text-success {
+  color: var(--ish-success);
+}
+.text-warning {
+  color: var(--ish-warning);
+}
+.text-error {
+  color: var(--ish-error);
+}
+.text-info {
+  color: var(--ish-info);
+}
+.text-white {
+  color: #fff;
+}
+
+/* ======================================
+   7 BASIC RESET
+   ====================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; /* respect user browser zoom */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ish-font-base);
+  line-height: var(--ish-line-height);
+  color: var(--ish-text);
+  background-color: var(--ish-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Images & media */
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Headings inherit text color*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Lists */
+ul,
+ol {
+  list-style: none;
+  list-style-position: inside;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+th,
+td {
+  font: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+/* Forms */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+/* Truncate text */
+.ish-ellipsis-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ish-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ish-ellipsis-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ish-tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.ish-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+  padding: 2px 6px;
+  background: var(--ish-surface-2);
+  color: var(--ish-text);
+  font-size: var(--ish-fs-12);
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: 0.2s;
+}
+.ish-tooltip-wrapper:hover .ish-tooltip {
+  opacity: 1;
+}
+
+/* ===============================
+   8 LAYOUT UTILITIES
+   =============================== */
+
+/* Flexbox */
+.ish-flex {
+  display: flex;
+}
+.ish-inline-flex {
+  display: inline-flex;
+}
+.ish-flex-col {
+  flex-direction: column;
+}
+.ish-flex-row {
+  flex-direction: row;
+}
+.ish-justify-start {
+  justify-content: flex-start;
+}
+.ish-justify-center {
+  justify-content: center;
+}
+.ish-justify-between {
+  justify-content: space-between;
+}
+.ish-justify-end {
+  justify-content: flex-end;
+}
+.ish-items-start {
+  align-items: flex-start;
+}
+.ish-items-center {
+  align-items: center;
+}
+.ish-items-end {
+  align-items: flex-end;
+}
+.ish-flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Grid */
+.ish-grid {
+  display: grid;
+}
+.ish-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.ish-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.ish-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.ish-grid-auto {
+  grid-auto-flow: dense;
+}
+
+.ish-flex-1 {
+  flex: 1 1 0;
+} /* Each item takes equal width */
+
+/* =========================================
+   9 Divider and Underline
+   ========================================= */
+
+/* Mobile: 250â€“800px */
+@media (max-width: 800px) {
+  :root {
+    --ish-divider-w: 1px;
+    --ish-underline-w: 2px;
+    --ish-underline-offset: 0.15em;
+  }
+}
+
+/* Desktop: 801â€“1800px */
+@media (min-width: 801px) and (max-width: 1800px) {
+  :root {
+    --ish-divider-w: clamp(
+      1px,
+      calc(1px + (2 - 1) * ((100vw - 801px) / 999)),
+      2px
+    );
+    --ish-underline-w: clamp(
+      2px,
+      calc(2px + (3 - 2) * ((100vw - 801px) / 999)),
+      3px
+    );
+    --ish-underline-offset: clamp(
+      0.15em,
+      calc(0.15em + (0.22em - 0.15em) * ((100vw - 801px) / 999)),
+      0.22em
+    );
+  }
+}
+
+/* Ultrawide: â‰¥1801px */
+@media (min-width: 1801px) {
+  :root {
+    --ish-divider-w: 2px;
+    --ish-underline-w: 3px;
+    --ish-underline-offset: 0.22em;
+  }
+}
+
+/* Divider (horizontal line) */
+.ish-divider {
+  display: block;
+  height: var(--ish-divider-w);
+  background: var(--ish-border-default);
+  border: 0;
+  margin: 0; /* spacing handled by parent */
+}
+
+/* Vertical divider (for flex/grid layouts) */
+.ish-v-divider {
+  width: var(--ish-divider-w);
+  align-self: stretch;
+  background: var(--ish-border-default);
+  flex: 0 0 var(--ish-divider-w);
+}
+
+/* Native <hr> styled like divider */
+hr.ish-hr {
+  height: var(--ish-divider-w);
+  background: var(--ish-border-default);
+  border: 0;
+  margin: 0;
+}
+
+/* Underline helpers (text/links) */
+.ish-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--ish-underline-w);
+  text-underline-offset: var(--ish-underline-offset);
+  text-decoration-color: currentColor;
+}
+.ish-underline-hover:hover {
+  text-decoration-color: var(--ish-primary);
+}
+
+/* ======================
+   10 BUTTONS
+   ====================== */
+
+/* 1) Base: keep your original, add a radius + min target size */
+.ish-btn {
+  --_btn-py: var(--ish-space-10);
+  --_btn-px: var(--ish-space-16);
+  --_btn-gap: var(--ish-space-8);
+  --_btn-border-w: 1.5px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_btn-gap);
+  padding: var(--_btn-py) var(--_btn-px);
+  border: var(--_btn-border-w) solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: all var(--ish-duration) var(--ish-ease);
+  margin: var(--ish-space-6);
+  min-height: 40px; /* touch-friendly target */
+}
+
+/* 2) Focus-visible ring (accessible, token-driven) */
+.ish-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ish-primary) 35%, transparent);
+}
+
+/* 3) Motion-respect: reduce intensity for users preferring less motion */
+@media (prefers-reduced-motion: reduce) {
+  .ish-btn {
+    transition: none;
+  }
+  .ish-btn:active {
+    transform: none;
+  }
+}
+
+/* 4) Keep your variants (unchanged behavior) */
+.ish-btn-fill {
+  background: var(--ish-primary);
+  color: var(--ish-on-primary);
+  border-color: var(--ish-primary);
+}
+.ish-btn-fill:hover {
+  background: var(--ish-primary-dark);
+  border-color: var(--ish-primary-dark);
+}
+.ish-btn-fill:active {
+  transform: scale(0.96);
+}
+
+.ish-btn-outline {
+  background: transparent;
+  color: var(--ish-primary);
+  border-color: var(--ish-primary);
+}
+.ish-btn-outline:hover {
+  background: var(--ish-surface-2);
+}
+.ish-btn-outline:active {
+  transform: scale(0.96);
+}
+
+.ish-btn-ghost {
+  background: transparent;
+  color: var(--ish-primary);
+  border: 1.5px solid transparent;
+  transition: all var(--ish-duration) var(--ish-ease);
+}
+.ish-btn-ghost:hover {
+  background: var(--ish-surface-2);
+}
+.ish-btn-ghost:active {
+  transform: scale(0.96);
+}
+
+/* 5) Disabled state (works with [disabled] or utility) */
+.ish-btn[disabled],
+.ish-btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* 6) Size scale (token-driven) */
+.ish-btn-sm {
+  --_btn-py: var(--ish-space-8);
+  --_btn-px: var(--ish-space-12);
+  font-size: var(--ish-fs-12);
+}
+.ish-btn-md {
+  /* default via .ish-btn */
+  font-size: var(--ish-fs-14);
+}
+.ish-btn-lg {
+  --_btn-py: var(--ish-space-14);
+  --_btn-px: var(--ish-space-28);
+  font-size: var(--ish-fs-18);
+  font-weight: 600;
+  border-radius: var(--ish-radius-12);
+}
+.ish-btn-xl {
+  --_btn-py: var(--ish-space-18);
+  --_btn-px: var(--ish-space-32);
+  font-size: var(--ish-fs-20);
+  border-radius: var(--ish-radius-14);
+}
+
+/* 7) Full-width helper */
+.ish-btn-block {
+  width: 100%;
+}
+
+/* 8) Icon-only button (square, centers icon; remember aria-label on the element) */
+.ish-btn-icon {
+  --_btn-py: var(--ish-space-10);
+  --_btn-px: var(--ish-space-10);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--ish-radius-10);
+}
+
+/* 9) Semantic color variants (optional, tiny set) */
+.ish-btn-success {
+  background: var(--ish-success);
+  color: #fff;
+  border-color: var(--ish-success);
+}
+.ish-btn-success:hover {
+  filter: brightness(0.95);
+}
+
+.ish-btn-warning {
+  background: var(--ish-warning);
+  color: #111;
+  border-color: var(--ish-warning);
+}
+.ish-btn-warning:hover {
+  filter: brightness(0.95);
+}
+
+.ish-btn-error {
+  background: var(--ish-error);
+  color: #fff;
+  border-color: var(--ish-error);
+}
+.ish-btn-error:hover {
+  filter: brightness(0.95);
+}
+
+/* 10) Icon utilities (yours; kept as-is) */
+.ish-icon {
+  display: inline-block;
+  line-height: 0;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  color: currentColor;
+}
+.ish-icon svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  stroke: currentColor;
+}
+.ish-icon-16 {
+  width: 16px;
+  height: 16px;
+}
+.ish-icon-20 {
+  width: 20px;
+  height: 20px;
+}
+.ish-icon-24 {
+  width: 24px;
+  height: 24px;
+}
+
+/* 11) Layout row (yours; kept) */
+.ish-category-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ish-space-16);
+}
+
+/* ======================================
+   11 HOVER CARD
+   ====================================== */
+
+/* With shadow on hover */
+.ish-hover-card.shadow:hover {
+  --ish-sh-y: var(--ish-sh-1-y);
+  --ish-sh-blur: var(--ish-sh-2-blur);
+  --ish-shadow-a: 0.18;
+  --ish-shadow-rgb: 17 17 17; /* fallback dark */
+  box-shadow: 0 var(--ish-sh-y) var(--ish-sh-blur) 0
+    rgb(var(--ish-shadow-rgb) / var(--ish-shadow-a));
+  transform: translateY(-2px);
+}
+
+/* Without shadow, just lift */
+.ish-hover-card:hover {
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+/* ======================================
+   12 INPUT FIELD
+   ====================================== */
+
+/* Field wrapper */
+.ish-field {
+  position: relative;
+  max-width: 100%;
+}
+
+/* Control */
+.ish-input {
+  width: 100%;
+  border: 1px solid var(--ish-border);
+  padding: var(--ish-space-16) var(--ish-space-16) var(--ish-space-12);
+  color: inherit;
+  outline: none;
+  transition:
+    border-color var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    box-shadow var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    background var(--ish-duration-fast, 0.2s) var(--ish-ease, ease);
+}
+
+/* Extra Classes added by IT Team */
+
+.ish-input1 {
+  width: 100%;
+  border: 1px solid var(--ish-border, #ece8e8);
+  padding: var(--ish-space-10);
+  color: inherit;
+  outline: none;
+  border-radius: var(--ish-radius-6);
+  font-size: var(--ish-fs-16);
+  background-color: var(--ish-surface, #fff);
+  transition:
+    border-color var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    box-shadow var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    background var(--ish-duration-fast, 0.2s) var(--ish-ease, ease);
+}
+
+.ish-input1:focus {
+  border-color: var(--ish-border, #bdbded);
+  box-shadow: 0 0 0 2px rgba(142, 133, 234, 0.2);
+}
+
+.ish-input2 {
+  width: 100%;
+  border: 1px solid var(--ish-border, #ece8e8);
+  padding: var(--ish-space-10);
+  color: inherit;
+  outline: none;
+  border-radius: var(--ish-radius-8);
+  font-size: var(--ish-fs-14);
+  background-color: var(--ish-surface, #fff);
+  transition:
+    border-color var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    box-shadow var(--ish-duration-fast, 0.2s) var(--ish-ease, ease),
+    background var(--ish-duration-fast, 0.2s) var(--ish-ease, ease);
+}
+
+/* Label */
+.ish-label {
+  position: absolute;
+  left: var(--ish-space-10);
+  top: 35%;
+  transform: translateY(-50%);
+  color: var(--ish-muted);
+  font-family: inherit;
+  pointer-events: none;
+  padding: 0 var(--ish-space-4, 4px);
+  background: transparent;
+  transition: var(--ish-duration-fast, 0.15s) var(--ish-ease, ease);
+}
+
+.ish-field__label {
+  position: absolute;
+  left: var(--ish-space-10);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ish-muted);
+  font-family: inherit;
+  pointer-events: none;
+  padding: 0 var(--ish-space-4, 4px);
+  background: transparent;
+  transition: var(--ish-duration-fast, 0.15s) var(--ish-ease, ease);
+}
+
+/* Floating label trigger */
+.ish-input:focus + .ish-label,
+.ish-input:not(:placeholder-shown) + .ish-label,
+.ish-field__control:focus + .ish-field__label,
+.ish-field__control:not(:placeholder-shown) + .ish-field__label {
+  top: 0px;
+  font-size: var(--ish-fs-12);
+  color: var(--ish-primary);
+  background: var(--ish-surface, #fff);
+}
+
+/* Focus */
+.ish-input:focus {
+  border-color: var(--ish-primary);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ish-primary) 25%, transparent);
+}
+
+/* Helper text */
+.ish-helper {
+  margin-top: var(--ish-space-6);
+  margin-left: var(--ish-space-2);
+  font-size: var(--ish-fs-12);
+  color: #ff0000;
+}
+
+/* Tune these once */
+.ish-field--icon {
+  --ish-icon-w: 35px; /* your SVG width */
+  --ish-icon-gap: -5px; /* space between icon and text/label */
+  --ish-icon-left: var(--ish-space-16); /* icon's left inset */
+}
+
+/* Keep icon pinned inside the input */
+.ish-field--icon .ish-field__icon {
+  position: absolute;
+  inset-inline-start: var(--ish-icon-left);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Make room for icon inside the input */
+.ish-field--icon .ish-input {
+  padding-inline-start: calc(var(--ish-icon-left) + var(--ish-icon-w));
+}
+
+/* Move the label so it never overlaps the icon (resting + floating) */
+.ish-field--icon .ish-label,
+.ish-field--icon .ish-field__label,
+.ish-field--icon .ish-input:focus + .ish-label,
+.ish-field--icon .ish-input:not(:placeholder-shown) + .ish-label,
+.ish-field--icon .ish-field__control:focus + .ish-field__label,
+.ish-field--icon
+  .ish-field__control:not(:placeholder-shown)
+  + .ish-field__label {
+  inset-inline-start: calc(
+    var(--ish-icon-left) + var(--ish-icon-w) + var(--ish-icon-gap)
+  );
+}
+
+.ish-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px var(--ish-surface, #fff) inset !important;
+  -webkit-text-fill-color: inherit !important;
+  transition: background-color 5000s ease-in-out 0s; /* avoid yellow bg */
+}
+
+/* Force label position when input has autofill */
+.ish-field--icon .ish-input:-webkit-autofill + .ish-label,
+.ish-field--icon .ish-input:-webkit-autofill + .ish-field__label {
+  inset-inline-start: calc(
+    var(--ish-icon-left) + var(--ish-icon-w) + var(--ish-icon-gap)
+  );
+  transform: translateY(-50%) scale(0.85); /* mimic floating state */
+  opacity: 0.8;
+}
+
+/* ===============================
+   13 EFFECTS / DECORATION
+   =============================== */
+
+/* Remove shadow */
+.ish-shadow-none {
+  box-shadow: none;
+}
+
+/* Horizontal divider (block or inside grids) */
+.ish-divider {
+  display: block;
+  height: var(--ish-divider-w);
+  background: var(--ish-border-default);
+  border: 0;
+  margin: 0; /* spacing is up to the parent using your spacing utilities */
+}
+
+/* Native <hr> styled like divider */
+hr.ish-hr {
+  height: var(--ish-divider-w);
+  background: var(--ish-border-default);
+  border: 0;
+  margin: 0;
+}
+
+/* Vertical divider (for flex rows) */
+.ish-v-divider {
+  width: var(--ish-divider-w);
+  align-self: stretch;
+  background: var(--ish-border-default);
+  flex: 0 0 var(--ish-divider-w);
+}
+
+/* Underline helpers (for links/text) */
+.ish-link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--ish-underline-w);
+  text-underline-offset: var(--ish-underline-offset);
+  text-decoration-color: currentColor;
+}
+
+/* Stronger brand underline on hover */
+.ish-link-underline:hover {
+  text-decoration-color: var(--ish-primary);
+}
+
+/* =========================================
+   14 CORE UTILITIES (display/position/sizing/overflow/cursor/visibility/z-index/transition)
+   ========================================= */
+
+/* ========== Display (flex/grid already defined above) ========== */
+.ish-d-block {
+  display: block;
+}
+.ish-d-inline {
+  display: inline;
+}
+.ish-d-inline-block {
+  display: inline-block;
+}
+.ish-d-none {
+  display: none;
+}
+
+/* ========== Position ========== */
+.ish-pos-static {
+  position: static;
+}
+.ish-pos-relative {
+  position: relative;
+}
+.ish-pos-absolute {
+  position: absolute;
+}
+.ish-pos-sticky {
+  position: sticky;
+}
+.ish-pos-fixed {
+  position: fixed;
+}
+
+/* Offsets (minimal set; extend with spacing tokens as needed) */
+.ish-inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.ish-top-0 {
+  top: 0;
+}
+.ish-right-0 {
+  right: 0;
+}
+.ish-bottom-0 {
+  bottom: 0;
+}
+.ish-left-0 {
+  left: 0;
+}
+.ish-inset-auto {
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+}
+
+/* ========== Sizing ========== */
+/* Widths (percent) */
+.ish-w-25 {
+  width: 25%;
+}
+.ish-w-33 {
+  width: 33.333%;
+}
+.ish-w-50 {
+  width: 50%;
+}
+.ish-w-66 {
+  width: 66.666%;
+}
+.ish-w-75 {
+  width: 75%;
+}
+.ish-w-100 {
+  width: 100%;
+}
+.ish-w-auto {
+  width: auto;
+}
+
+/* Heights */
+.ish-h-auto {
+  height: auto;
+}
+.ish-h-100 {
+  height: 100%;
+}
+.ish-min-h-0 {
+  min-height: 0;
+}
+.ish-min-h-100 {
+  min-height: 100%;
+}
+.ish-max-h-100 {
+  max-height: 100%;
+}
+
+/* Min/Max width helpers */
+.ish-min-w-0 {
+  min-width: 0;
+}
+.ish-min-w-100 {
+  min-width: 100%;
+}
+.ish-max-w-100 {
+  max-width: 100%;
+}
+
+/* Object-fit (handy for images/video) */
+.ish-object-cover {
+  object-fit: cover;
+}
+.ish-object-contain {
+  object-fit: contain;
+}
+
+/* ========== Overflow ========== */
+.ish-overflow-visible {
+  overflow: visible;
+}
+.ish-overflow-hidden {
+  overflow: hidden;
+}
+.ish-overflow-auto {
+  overflow: auto;
+}
+.ish-overflow-x-auto {
+  overflow-x: auto;
+}
+.ish-overflow-y-auto {
+  overflow-y: auto;
+}
+.ish-overflow-x-hidden {
+  overflow-x: hidden;
+}
+.ish-overflow-y-hidden {
+  overflow-y: hidden;
+}
+
+/* ========== Cursor / Pointer events ========== */
+.ish-cursor-pointer {
+  cursor: pointer;
+}
+.ish-cursor-default {
+  cursor: default;
+}
+.ish-cursor-text {
+  cursor: text;
+}
+.ish-cursor-not-allowed {
+  cursor: not-allowed;
+}
+.ish-pe-none {
+  pointer-events: none;
+}
+.ish-pe-auto {
+  pointer-events: auto;
+}
+
+/* ========== Visibility / Opacity ========== */
+.ish-visible {
+  visibility: visible;
+}
+.ish-invisible {
+  visibility: hidden;
+}
+.ish-opacity-0 {
+  opacity: 0;
+}
+.ish-opacity-50 {
+  opacity: 0.5;
+}
+.ish-opacity-100 {
+  opacity: 1;
+}
+
+/* ========== Z-index (token-driven; see variables.css) ========== */
+.ish-z-1 {
+  z-index: var(--ish-z-1);
+}
+.ish-z-10 {
+  z-index: var(--ish-z-10);
+}
+.ish-z-100 {
+  z-index: var(--ish-z-100);
+}
+.ish-z-1000 {
+  z-index: var(--ish-z-1000);
+}
+
+/* ========== Transitions (token-driven) ========== */
+.ish-transition {
+  transition: all var(--ish-duration) var(--ish-ease);
+}
+.ish-transition-fast {
+  transition: all var(--ish-duration-fast) var(--ish-ease);
+}
+.ish-transition-slow {
+  transition: all var(--ish-duration-slow) var(--ish-ease);
+}
+.ish-no-transition {
+  transition: none;
+}
